@@ -7,7 +7,20 @@ const inputPath = path.join(process.cwd(), "inputs/02.txt");
 
 const data = read(inputPath);
 
-console.log(traverse(data));
+const colorDict = {};
+
+data.split("").forEach((e) => {
+  if (!colorDict[e]) colorDict[e] = 0;
+  if (e in colorDict) colorDict[e] += 1;
+});
+
+const order = ["r", "v", "g", "y", "o"];
+
+const rearranged = data
+  .split("")
+  .sort((a, b) => order.indexOf(a) - order.indexOf(b));
+
+console.log(traverse(rearranged));
 
 function read(filePath) {
   const data = fs.readFileSync(filePath, "utf8");
@@ -15,7 +28,7 @@ function read(filePath) {
 }
 
 function traverse(rawSteps) {
-  const steps = `r${rawSteps}`;
+  const steps = `${rawSteps}`;
   const setCoords = steps.split("").map((step, index) => {
     const getNext = steps.at(index + 1);
     if (!getNext) return;
