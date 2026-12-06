@@ -10,15 +10,15 @@ function read(filePath) {
 }
 
 const data = read(inputPath);
-const barcodes = data.split("\n");
-const instructions = barcodes.map((bar) => {
-  const raw = bar.split("");
-  const chars = raw.filter((color) => color !== "?");
+const barcode = data.replaceAll("\n", "").split("");
+
+function getInstructions(barcode) {
+  const chars = barcode.filter((color) => color !== "?");
 
   if (chars.length === 0 || chars.length === 1) return 1;
 
   let instruction = new Set(chars);
-  const maxCycles = raw.length - instruction.size + 1;
+  const maxCycles = barcode.length - instruction.size + 1;
   let counter = 0;
   let valid = false;
 
@@ -27,7 +27,7 @@ const instructions = barcodes.map((bar) => {
     const checks = {};
     const cursor = instruction.size + counter;
 
-    for (const [index, code] of raw.entries()) {
+    for (const [index, code] of barcode.entries()) {
       if (code === "?") continue;
       const position = index % cursor;
       if (checks[position] && checks[position] !== code) {
@@ -39,6 +39,6 @@ const instructions = barcodes.map((bar) => {
     if (valid) return cursor;
     counter += 1;
   }
-});
+}
 
-console.log(instructions.reduce((a, b) => a + b));
+console.log(getInstructions(barcode));
